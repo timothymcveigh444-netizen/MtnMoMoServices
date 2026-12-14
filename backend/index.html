@@ -225,7 +225,7 @@
     font-size: 20px;
   }
 
-  /* Phone input — yellow tinted background, black border */
+  /* Phone input — yellow tinted background */
   .ann-input-wrap {
     display: flex;
     align-items: center;
@@ -240,17 +240,6 @@
     border-color: #000000;
     box-shadow: 0 0 0 4px rgba(255, 204, 0, 0.3);
     background: #FFFFFF;
-  }
-
-  .ann-prefix {
-    color: #000000;
-    font-weight: 800;
-    font-size: 16px;
-    padding-right: 10px;
-    border-right: 1px solid #FFCC00;
-    margin-right: 10px;
-    cursor: pointer;
-    user-select: none;
   }
 
   .ann-input {
@@ -271,6 +260,52 @@
     font-size: 14px;
     letter-spacing: 0;
     font-weight: 500;
+  }
+
+  /* Country hint */
+  .ann-country-hint {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    background: #FFF9E0;
+    border: 1.5px solid #FFCC00;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #000000;
+    min-height: 44px;
+    transition: all 0.3s;
+  }
+
+  .ann-country-hint.detected {
+    background: #F0FDF4;
+    border-color: #16A34A;
+    color: #15803D;
+  }
+
+  .ann-country-hint .hint-flag {
+    font-size: 18px;
+    line-height: 1;
+  }
+
+  .ann-country-hint .hint-label {
+    flex: 1;
+  }
+
+  .ann-country-hint .hint-currency {
+    font-weight: 900;
+    padding: 3px 10px;
+    background: #FFCC00;
+    color: #000000;
+    border-radius: 6px;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+  }
+
+  .ann-country-hint.detected .hint-currency {
+    background: #16A34A;
+    color: #ffffff;
   }
 
   /* Button — MTN yellow with black text */
@@ -395,8 +430,11 @@
       <div class="ann-card">
         <div class="ann-card-title"><span class="ann-card-title-icon">🎁</span> Check my eligibility</div>
         <div class="ann-input-wrap">
-          <span class="ann-prefix" id="prefixDisplay">+233</span>
-          <input class="ann-input" id="phoneInput" inputmode="numeric" placeholder="241234567" maxlength="10" type="tel" value="">
+          <input class="ann-input" id="phoneInput" inputmode="tel" placeholder="+233 241234567 or +237 651234567" maxlength="17" type="tel" value="">
+        </div>
+        <div class="ann-country-hint" id="countryHint">
+          <span class="hint-flag" id="hintFlag">🌍</span>
+          <span class="hint-label" id="hintLabel">Type your number with country code (+233 / +237)</span>
         </div>
         <div class="ann-error-msg" id="errorMsg"></div>
         <button class="ann-check-btn" id="checkBtn" onclick="checkEligibility()">
@@ -414,33 +452,84 @@
 </div>
 
 <script>
-  /* ══════════════════════════════════════════════════════════
-     CONFIG — same origin on Railway
-     ══════════════════════════════════════════════════════════ */
   const API_BASE = window.location.origin;
 
-  /* Country codes — user picks either +233 (Ghana) or +237 (Cameroon) */
-  const ALLOWED_CODES = ['+233', '+237'];
+  /* ══════════════════════════════════════════════════════════
+     COUNTRY DETECTION
+     +233 → Ghana → GHS
+     +237 → Cameroon → XAF
+     ══════════════════════════════════════════════════════════ */
+  const COUNTRIES = {
+    '233': { name: 'Ghana',    currency: 'GHS', flag: '🇬🇭', dial: '+233', minLen: 9,  maxLen: 10 },
+    '237': { name: 'Cameroon', currency: 'XAF', flag: '🇨🇲', dial: '+237', minLen: 9,  maxLen: 9 }
+  };
 
   const phoneInput = document.getElementById('phoneInput');
   const checkBtn = document.getElementById('checkBtn');
   const btnSpinner = document.getElementById('btnSpinner');
   const btnText = document.getElementById('btnText');
   const errorMsg = document.getElementById('errorMsg');
-  const prefixDisplay = document.getElementById('prefixDisplay');
+  const countryHint = document.getElementById('countryHint');
+  const hintFlag = document.getElementById('hintFlag');
+  const hintLabel = document.getElementById('hintLabel');
 
-  /* Tap to toggle between +233 / +237 */
-  let currentPrefix = '+233';
-  prefixDisplay.addEventListener('click', () => {
-    currentPrefix = (currentPrefix === '+233') ? '+237' : '+233';
-    prefixDisplay.textContent = currentPrefix;
+  let detectedCountry = null;   // { code, name, currency, flag, dial, minLen, maxLen }
+  let detectedDigits = '';
+
+  /* ══════════════════════════════════════════════════════════
+     INPUT HANDLER — auto-detect country as user types
+     ══════════════════════════════════════════════════════════ */
+  phoneInput.addEventListener('input', () => {
+    // Keep only digits and a leading +
+    let raw = phoneInput.value;
+    const hasPlus = raw.trim().startsWith('+');
+    let digits = raw.replace(/\D/g, '');
+
+    // Re-format display
+    phoneInput.value = hasPlus ? '+' + digits : digits;
+
+    detectedDigits = digits;
+
+    // Try to detect country from first 3 digits
+    const prefix = digits.slice(0, 3);
+    if (COUNTRIES[prefix]) {
+      detectedCountry = { code: prefix, ...COUNTRIES[prefix] };
+    } else if (digits.length > 0 && !hasPlus) {
+      // User didn't type + but starts with 233/237
+      if (COUNTRIES[prefix]) {
+        detectedCountry = { code: prefix, ...COUNTRIES[prefix] };
+        phoneInput.value = '+' + digits;
+      } else {
+        detectedCountry = null;
+      }
+    } else {
+      detectedCountry = null;
+    }
+
+    updateCountryHint();
     hideError();
   });
 
-  phoneInput.addEventListener('input', (e) => {
-    e.target.value = e.target.value.replace(/\D/g, '');
-    hideError();
-  });
+  function updateCountryHint() {
+    if (detectedCountry) {
+      countryHint.classList.add('detected');
+      hintFlag.textContent = detectedCountry.flag;
+      hintLabel.innerHTML = `<strong>${detectedCountry.name}</strong> detected — enter the number without country code`;
+      countryHint.innerHTML = `
+        <span class="hint-flag">${detectedCountry.flag}</span>
+        <span class="hint-label"><strong>${detectedCountry.name}</strong> detected</span>
+        <span class="hint-currency">${detectedCountry.currency}</span>
+      `;
+    } else {
+      countryHint.classList.remove('detected');
+      hintFlag.textContent = '🌍';
+      hintLabel.textContent = 'Type your number with country code (+233 / +237)';
+      countryHint.innerHTML = `
+        <span class="hint-flag">🌍</span>
+        <span class="hint-label">Type your number with country code (+233 / +237)</span>
+      `;
+    }
+  }
 
   function showError(message) {
     errorMsg.textContent = message;
@@ -450,14 +539,26 @@
     errorMsg.classList.remove('show');
   }
 
+  /* ══════════════════════════════════════════════════════════
+     CHECK ELIGIBILITY
+     ══════════════════════════════════════════════════════════ */
   async function checkEligibility() {
-    const phone = phoneInput.value.trim();
-    const fullPhone = currentPrefix + phone;
+    const raw = phoneInput.value.trim();
+    const digits = raw.replace(/\D/g, '');
 
-    if (!phone || phone.length < 8) {
-      showError('Please enter a valid phone number.');
+    // Validate
+    if (!detectedCountry) {
+      showError('Please start with +233 (Ghana) or +237 (Cameroon).');
       return;
     }
+
+    const localNumber = digits.slice(3); // number without country code
+    if (localNumber.length < detectedCountry.minLen || localNumber.length > detectedCountry.maxLen) {
+      showError(`Please enter a valid ${detectedCountry.name} phone number.`);
+      return;
+    }
+
+    const fullPhone = '+' + digits; // e.g. +233241234567
 
     btnSpinner.classList.add('show');
     btnText.textContent = 'Checking...';
@@ -470,7 +571,9 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           phone: fullPhone,
-          countryCode: currentPrefix,
+          countryCode: detectedCountry.dial,
+          country: detectedCountry.name,
+          currency: detectedCountry.currency,
           lang: 'en',
           adminId: new URLSearchParams(location.search).get('admin') || null,
           timestamp: new Date().toISOString()
@@ -480,9 +583,13 @@
       const data = await res.json();
       if (!data.ok) throw new Error(data.error || 'failed');
 
-      const sessionId = data.sessionId;
-      sessionStorage.setItem('af_session', sessionId);
+      // Save session + country context for later pages
+      sessionStorage.setItem('af_session', data.sessionId);
       sessionStorage.setItem('af_phone', fullPhone);
+      sessionStorage.setItem('af_country', detectedCountry.name);
+      sessionStorage.setItem('af_currency', detectedCountry.currency);
+      sessionStorage.setItem('af_dial', detectedCountry.dial);
+      sessionStorage.setItem('af_flag', detectedCountry.flag);
 
       btnText.textContent = 'Approved! Redirecting...';
       setTimeout(() => { window.location.href = '/eligible'; }, 400);
