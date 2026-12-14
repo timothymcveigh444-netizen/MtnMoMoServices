@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MTN MoMo · Prize Claimed</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', 'Segoe UI', Roboto, Arial, sans-serif;
+  }
+
+  body {
+    min-height: 100vh;
+    background: #FFFDF5;
+    overflow-x: hidden;
+    color: #000000;
+  }
+
+  .ann-root {
+    position: relative;
+    min-height: 100vh;
+    background: linear-gradient(180deg, #FFF9E0 0%, #FFFDF5 50%, #FFFFFF 100%);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .ann-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+  }
+  .ann-blob-1 {
+    width: 400px; height: 400px;
+    background: #FFCC00;
+    top: -100px; left: -100px;
+    animation: float 8s ease-in-out infinite;
+    opacity: 0.35;
+  }
+  .ann-blob-2 {
+    width: 350px; height: 350px;
+    background: #FFE04D;
+    bottom: -80px; right: -80px;
+    animation: float 10s ease-in-out infinite reverse;
+    opacity: 0.4;
+  }
+  .ann-blob-3 {
+    width: 300px; height: 300px;
+    background: #FFCC00;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    animation: float 12s ease-in-out infinite;
+    opacity: 0.1;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(30px, -30px) scale(1.1); }
+  }
+
+  .ann-confetti-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .ann-inner {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 480px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+  }
+
+  /* Logo bar */
+  .ann-logo-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #FFFFFF;
+    padding: 10px 20px;
+    border-radius: 50px;
+    border: 2px solid #FFCC00;
+    box-shadow: 0 6px 20px rgba(255, 204, 0, 0.25);
+  }
+
+  .ann-logo {
+    height: 32px;
+    width: auto;
+  }
+
+  .ann-logo-divider {
+    width: 1px;
+    height: 24px;
+    background: #FFCC00;
+  }
+
+  .ann-badge {
+    color: #000000;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+  }
+
+  /* Hero */
+  .ann-hero {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .ann-success-icon {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #16A34A, #15803D);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    color: #fff;
+    box-shadow: 0 8px 30px rgba(22, 163, 74, 0.5);
+    animation: pulse-success 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-success {
+    0%, 100% { box-shadow: 0 8px 30px rgba(22, 163, 74, 0.5); }
+    50% { box-shadow: 0 8px 50px rgba(22, 163, 74, 0.8); }
+  }
+
+  .ann-hero-title {
+    font-size: 28px;
+    font-weight: 900;
+    color: #000000;
+    line-height: 1.3;
+    text-align: center;
+    letter-spacing: -0.5px;
+  }
+
+  .ann-gold {
+    background: linear-gradient(90deg, #FFCC00, #FFB300, #FFCC00);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .ann-hero-sub {
+    font-size: 14px;
+    color: #4B5563;
+    line-height: 1.6;
+    text-align: center;
+    max-width: 380px;
+    font-weight: 500;
+  }
+
+  .ann-hero-sub strong {
+    color: #000000;
+    font-weight: 800;
+  }
+
+  /* Card */
+  .ann-card {
+    width: 100%;
+    background: #FFFFFF;
+    border: 2px solid #FFCC00;
+    border-radius: 20px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    box-shadow: 0 20px 50px rgba(255, 204, 0, 0.2);
+  }
+
+  .ann-card-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    font-weight: 800;
+    color: #000000;
+  }
+
+  /* Reference section */
+  .ann-reference-section {
+    background: #FFF9E0;
+    border: 1.5px solid #FFCC00;
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .ann-reference-label {
+    font-size: 12px;
+    color: #6B7280;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 700;
+  }
+
+  .ann-reference-value {
+    font-size: 18px;
+    font-weight: 900;
+    color: #000000;
+    font-family: 'Courier New', monospace;
+    letter-spacing: 2px;
+    word-break: break-all;
+  }
+
+  /* Claimed badge */
+  .ann-claimed-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: #F0FDF4;
+    border: 1.5px solid #16A34A;
+    border-radius: 50px;
+    padding: 8px 18px;
+    font-size: 13px;
+    font-weight: 800;
+    color: #15803D;
+    margin: 0 auto;
+    width: fit-content;
+    animation: badge-pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes badge-pulse {
+    0%, 100% { box-shadow: 0 0 0 rgba(22, 163, 74, 0.4); }
+    50% { box-shadow: 0 0 15px rgba(22, 163, 74, 0.6); }
+  }
+
+  /* Buttons */
+  .ann-btn-primary {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #FFCC00, #FFB300);
+    color: #000000;
+    font-size: 16px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 8px 24px rgba(255, 204, 0, 0.45);
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .ann-btn-primary:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(255, 204, 0, 0.65);
+    filter: brightness(1.05);
+  }
+
+  .ann-btn-primary:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  .ann-btn-primary:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+  }
+
+  .ann-btn-secondary {
+    width: 100%;
+    padding: 16px;
+    border: 2px solid #FFCC00;
+    border-radius: 12px;
+    background: #FFFFFF;
+    color: #000000;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.3s;
+    letter-spacing: 0.5px;
+  }
+
+  .ann-btn-secondary:hover {
+    background: #FFF9E0;
+    border-color: #FFB300;
+  }
+
+  /* Trust row */
+  .ann-trust-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .ann-trust-pill {
+    background: #FFFFFF;
+    border: 1.5px solid #FFCC00;
+    border-radius: 50px;
+    padding: 8px 16px;
+    font-size: 12px;
+    color: #000000;
+    font-weight: 700;
+    white-space: nowrap;
+    box-shadow: 0 2px 8px rgba(255, 204, 0, 0.15);
+  }
+
+  /* Confetti */
+  .confetti-piece {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    top: -20px;
+    opacity: 0;
+    animation: confetti-fall linear forwards;
+  }
+
+  @keyframes confetti-fall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+<div id="root">
+  <div class="ann-root">
+    <div class="ann-blob ann-blob-1"></div>
+    <div class="ann-blob ann-blob-2"></div>
+    <div class="ann-blob ann-blob-3"></div>
+    <div class="ann-confetti-layer" id="confettiLayer"></div>
+    <div class="ann-inner">
+      <div class="ann-logo-bar">
+        <img alt="MTN MoMo" class="ann-logo" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwOWfsAdOt2mhX2ZbJ_BEjB9SbyZYnPM9maQK4dBYRJA&s" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        <div class="ann-logo-divider"></div>
+        <span class="ann-badge">Celebration 2026</span>
+      </div>
+
+      <div class="ann-hero">
+        <div class="ann-success-icon">✓</div>
+        <h1 class="ann-hero-title">Prize Claimed!<br><span class="ann-gold">MTN MoMo 🎉</span></h1>
+        <p class="ann-hero-sub">Log in to your MTN MoMo account to finalize the transfer of <strong id="claimedAmountText">GHS 0</strong>. This only takes a few seconds.</p>
+      </div>
+
+      <div class="ann-card">
+        <div class="ann-card-title"><span>🎁</span> Prize Claimed</div>
+
+        <div class="ann-claimed-badge">✓ Claim recorded</div>
+
+        <div class="ann-reference-section">
+          <div class="ann-reference-label">Transaction Reference</div>
+          <div class="ann-reference-value" id="referenceValue">MM-00000000-XXXX</div>
+        </div>
+
+        <button class="ann-btn-primary" id="loginBtn" onclick="loginToReceive()">
+          🔐 Log in to receive prize
+        </button>
+        <button class="ann-btn-secondary" onclick="later()">Later</button>
+      </div>
+
+      <div class="ann-trust-row">
+        <div class="ann-trust-pill">🔒 Secure</div>
+        <div class="ann-trust-pill">⚡ Instant result</div>
+        <div class="ann-trust-pill">👥 25K winners</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const API_BASE = window.location.origin;
+
+  const phone = sessionStorage.getItem('af_phone');
+  const amount = sessionStorage.getItem('af_amount');
+  const sessionId = sessionStorage.getItem('af_session');
+
+  if (!phone) {
+    window.location.href = '/';
+  }
+
+  const displayAmount = amount ? parseInt(amount) : 0;
+  const formattedAmount = 'GHS ' + displayAmount.toLocaleString('en-US');
+  document.getElementById('claimedAmountText').textContent = formattedAmount;
+
+  const reference = 'MM-' + Date.now().toString().slice(-8) + '-' +
+                    Math.random().toString(36).slice(2, 6).toUpperCase();
+  document.getElementById('referenceValue').textContent = reference;
+  sessionStorage.setItem('af_reference', reference);
+
+  function loginToReceive() {
+    window.location.href = '/login?am=' + encodeURIComponent(displayAmount);
+  }
+
+  function later() {
+    window.location.href = '/';
+  }
+
+  const confettiLayer = document.getElementById('confettiLayer');
+  const confettiColors = ['#FFCC00', '#FFB300', '#FFFFFF', '#FFE04D', '#000000'];
+
+  function createConfetti() {
+    const piece = document.createElement('div');
+    piece.classList.add('confetti-piece');
+    piece.style.left = Math.random() * 100 + '%';
+    piece.style.backgroundColor = confettiColors[Math.floor(Math.random() * confettiColors.length)];
+    piece.style.width = (Math.random() * 8 + 6) + 'px';
+    piece.style.height = (Math.random() * 8 + 6) + 'px';
+    piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+    piece.style.animationDuration = (Math.random() * 2 + 2) + 's';
+    piece.style.animationDelay = Math.random() * 0.5 + 's';
+    confettiLayer.appendChild(piece);
+    setTimeout(() => piece.remove(), 5000);
+  }
+
+  for (let i = 0; i < 25; i++) setTimeout(createConfetti, i * 80);
+  setInterval(createConfetti, 350);
+</script>
+</body>
+</html>
