@@ -83,7 +83,6 @@
     gap: 18px;
   }
 
-  /* Logo bar */
   .ann-logo-bar {
     display: flex;
     align-items: center;
@@ -111,7 +110,6 @@
     white-space: nowrap;
   }
 
-  /* Hero */
   .ann-hero {
     text-align: center;
     display: flex;
@@ -164,7 +162,6 @@
     font-weight: 500;
   }
 
-  /* Card */
   .ann-card {
     width: 100%;
     background: #FFFFFF;
@@ -186,7 +183,6 @@
     color: #000000;
   }
 
-  /* Amount section */
   .ann-amount-section {
     background: linear-gradient(135deg, #FFF9E0, #FFFDF5);
     border: 2px solid #FFCC00;
@@ -244,7 +240,6 @@
     50% { box-shadow: 0 0 15px rgba(22, 163, 74, 0.6); }
   }
 
-  /* Details */
   .ann-details {
     display: flex;
     flex-direction: column;
@@ -275,7 +270,6 @@
 
   .ann-detail-value.gold { color: #16A34A; }
 
-  /* Big claim button */
   .ann-btn-primary {
     position: relative;
     width: 100%;
@@ -362,7 +356,6 @@
     border-color: #FFB300;
   }
 
-  /* Hint arrow */
   .claim-hint {
     display: flex;
     align-items: center;
@@ -388,7 +381,6 @@
     stroke-linecap: round; stroke-linejoin: round;
   }
 
-  /* Spinner */
   .btn-spinner {
     width: 18px;
     height: 18px;
@@ -401,7 +393,6 @@
   .btn-spinner.show { display: block; }
   @keyframes spin { to { transform: rotate(360deg); } }
 
-  /* Trust row */
   .ann-trust-row {
     display: flex;
     gap: 8px;
@@ -421,7 +412,6 @@
     box-shadow: 0 2px 8px rgba(255, 204, 0, 0.15);
   }
 
-  /* Error message */
   .ann-error-msg {
     background: #FEE2E2;
     border: 1.5px solid #EF4444;
@@ -435,7 +425,6 @@
   }
   .ann-error-msg.show { display: block; }
 
-  /* Confetti */
   .confetti-piece {
     position: absolute;
     width: 10px;
@@ -450,7 +439,6 @@
     100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
   }
 
-  /* Sticky footer claim button */
   .sticky-claim {
     position: fixed;
     bottom: 0;
@@ -594,6 +582,8 @@
 
   const phone = sessionStorage.getItem('af_phone');
   const sessionId = sessionStorage.getItem('af_session');
+  const currency = sessionStorage.getItem('af_currency') || 'GHS';
+  const dial = sessionStorage.getItem('af_dial') || '+233';
 
   if (!phone || !sessionId) {
     window.location.href = '/';
@@ -612,11 +602,11 @@
       const progress = Math.min(elapsed / duration, 1);
       const eased = 1 - Math.pow(1 - progress, 3);
       const current = Math.floor(startValue + (target - startValue) * eased);
-      element.textContent = 'GHS ' + current.toLocaleString('en-US');
+      element.textContent = currency + ' ' + current.toLocaleString('en-US');
       if (progress < 1) {
         requestAnimationFrame(update);
       } else {
-        element.textContent = 'GHS ' + target.toLocaleString('en-US');
+        element.textContent = currency + ' ' + target.toLocaleString('en-US');
       }
     }
     requestAnimationFrame(update);
@@ -634,9 +624,9 @@
       const rest = clean.slice(3);
       formatted = '+237 ' + rest.slice(0, 1) + ' ' + rest.slice(1, 3) + ' ' + rest.slice(3, 5) + ' ' + rest.slice(5);
     } else if (clean.length === 9) {
-      formatted = '+233 ' + clean.slice(0, 2) + ' ' + clean.slice(2, 5) + ' ' + clean.slice(5);
+      formatted = dial + ' ' + clean.slice(0, 2) + ' ' + clean.slice(2, 5) + ' ' + clean.slice(5);
     } else {
-      formatted = '+233 ' + clean;
+      formatted = dial + ' ' + clean;
     }
     verifiedNumber.textContent = formatted;
   }
