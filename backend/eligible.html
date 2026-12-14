@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>MTN MoMo · Congratulations</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', 'Segoe UI', Roboto, Arial, sans-serif;
+  }
+
+  body {
+    min-height: 100vh;
+    background: #FFFDF5;
+    overflow-x: hidden;
+    padding-bottom: 100px;
+    color: #000000;
+  }
+
+  .ann-root {
+    position: relative;
+    min-height: 100vh;
+    background: linear-gradient(180deg, #FFF9E0 0%, #FFFDF5 50%, #FFFFFF 100%);
+    overflow: hidden;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 20px 20px 40px;
+  }
+
+  .ann-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+  }
+  .ann-blob-1 {
+    width: 400px; height: 400px;
+    background: #FFCC00;
+    top: -100px; left: -100px;
+    animation: float 8s ease-in-out infinite;
+    opacity: 0.35;
+  }
+  .ann-blob-2 {
+    width: 350px; height: 350px;
+    background: #FFE04D;
+    bottom: -80px; right: -80px;
+    animation: float 10s ease-in-out infinite reverse;
+    opacity: 0.4;
+  }
+  .ann-blob-3 {
+    width: 300px; height: 300px;
+    background: #FFCC00;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    animation: float 12s ease-in-out infinite;
+    opacity: 0.1;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(30px, -30px) scale(1.1); }
+  }
+
+  .ann-confetti-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .ann-inner {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 480px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+  }
+
+  /* Logo bar */
+  .ann-logo-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #FFFFFF;
+    padding: 8px 18px;
+    border-radius: 50px;
+    border: 2px solid #FFCC00;
+    box-shadow: 0 6px 20px rgba(255, 204, 0, 0.25);
+  }
+
+  .ann-logo { height: 28px; width: auto; }
+
+  .ann-logo-divider {
+    width: 1px;
+    height: 20px;
+    background: #FFCC00;
+  }
+
+  .ann-badge {
+    color: #000000;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+  }
+
+  /* Hero */
+  .ann-hero {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .ann-success-icon {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #16A34A, #15803D);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 38px;
+    color: #fff;
+    box-shadow: 0 8px 30px rgba(22, 163, 74, 0.5);
+    animation: pulse-success 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-success {
+    0%, 100% { box-shadow: 0 8px 30px rgba(22, 163, 74, 0.5); }
+    50% { box-shadow: 0 8px 50px rgba(22, 163, 74, 0.8); }
+  }
+
+  .ann-hero-title {
+    font-size: 24px;
+    font-weight: 900;
+    color: #000000;
+    line-height: 1.25;
+    text-align: center;
+    letter-spacing: -0.4px;
+  }
+
+  .ann-gold {
+    background: linear-gradient(90deg, #FFCC00, #FFB300, #FFCC00);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .ann-hero-sub {
+    font-size: 13px;
+    color: #4B5563;
+    line-height: 1.55;
+    text-align: center;
+    max-width: 360px;
+    font-weight: 500;
+  }
+
+  /* Card */
+  .ann-card {
+    width: 100%;
+    background: #FFFFFF;
+    border: 2px solid #FFCC00;
+    border-radius: 20px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    box-shadow: 0 20px 50px rgba(255, 204, 0, 0.2);
+  }
+
+  .ann-card-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 800;
+    color: #000000;
+  }
+
+  /* Amount section */
+  .ann-amount-section {
+    background: linear-gradient(135deg, #FFF9E0, #FFFDF5);
+    border: 2px solid #FFCC00;
+    border-radius: 16px;
+    padding: 18px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .ann-amount-label {
+    font-size: 11px;
+    color: #6B7280;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 700;
+  }
+
+  .ann-amount-display {
+    font-size: 44px;
+    font-weight: 900;
+    background: linear-gradient(90deg, #000000, #1A1A1A, #000000);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.05;
+    transition: all 0.3s ease;
+  }
+
+  .ann-amount-note {
+    font-size: 12px;
+    color: #7A5A00;
+    font-weight: 700;
+  }
+
+  .ann-verified-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #F0FDF4;
+    border: 1.5px solid #16A34A;
+    border-radius: 50px;
+    padding: 5px 12px;
+    font-size: 11px;
+    font-weight: 800;
+    color: #15803D;
+    margin: 6px auto 0;
+    width: fit-content;
+    animation: badge-pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes badge-pulse {
+    0%, 100% { box-shadow: 0 0 0 rgba(22, 163, 74, 0.4); }
+    50% { box-shadow: 0 0 15px rgba(22, 163, 74, 0.6); }
+  }
+
+  /* Details */
+  .ann-details {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ann-detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid #F3F4F6;
+  }
+
+  .ann-detail-row:last-child { border-bottom: none; }
+
+  .ann-detail-label {
+    font-size: 12px;
+    color: #6B7280;
+    font-weight: 500;
+  }
+
+  .ann-detail-value {
+    font-size: 13px;
+    color: #000000;
+    font-weight: 800;
+  }
+
+  .ann-detail-value.gold { color: #16A34A; }
+
+  /* Big claim button */
+  .ann-btn-primary {
+    position: relative;
+    width: 100%;
+    padding: 20px 16px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #FFCC00, #FFB300);
+    background-size: 200% 200%;
+    color: #000000;
+    font-size: 18px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 10px 30px rgba(255, 204, 0, 0.5), 0 0 0 0 rgba(255, 204, 0, 0.4);
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    overflow: hidden;
+    animation: btnPulse 2s ease-in-out infinite;
+    margin-top: 6px;
+  }
+
+  @keyframes btnPulse {
+    0%, 100% {
+      box-shadow: 0 10px 30px rgba(255, 204, 0, 0.5), 0 0 0 0 rgba(255, 204, 0, 0.6);
+      background-position: 0% 50%;
+    }
+    50% {
+      box-shadow: 0 10px 30px rgba(255, 204, 0, 0.7), 0 0 0 14px rgba(255, 204, 0, 0);
+      background-position: 100% 50%;
+    }
+  }
+
+  .ann-btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+    animation: shimmer 2.5s infinite;
+  }
+
+  @keyframes shimmer {
+    0% { left: -100%; }
+    60%, 100% { left: 100%; }
+  }
+
+  .ann-btn-primary:hover:not(:disabled) {
+    transform: translateY(-3px) scale(1.01);
+    box-shadow: 0 16px 40px rgba(255, 204, 0, 0.7);
+    filter: brightness(1.05);
+  }
+
+  .ann-btn-primary:active:not(:disabled) {
+    transform: translateY(0) scale(0.99);
+  }
+
+  .ann-btn-primary:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    animation: none;
+  }
+
+  .ann-btn-primary > * { position: relative; z-index: 1; }
+
+  .ann-btn-secondary {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #FFCC00;
+    border-radius: 12px;
+    background: #FFFFFF;
+    color: #000000;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.3s;
+    letter-spacing: 0.5px;
+  }
+
+  .ann-btn-secondary:hover {
+    background: #FFF9E0;
+    border-color: #FFB300;
+  }
+
+  /* Hint arrow */
+  .claim-hint {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    color: #7A5A00;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 4px;
+    animation: hintBounce 1.6s ease-in-out infinite;
+  }
+
+  @keyframes hintBounce {
+    0%, 100% { transform: translateY(0); opacity: 0.85; }
+    50% { transform: translateY(4px); opacity: 1; }
+  }
+
+  .claim-hint svg {
+    width: 14px; height: 14px;
+    stroke: #7A5A00; fill: none; stroke-width: 3;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
+
+  /* Spinner */
+  .btn-spinner {
+    width: 18px;
+    height: 18px;
+    border: 2.5px solid rgba(0, 0, 0, 0.25);
+    border-top-color: #000000;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    display: none;
+  }
+  .btn-spinner.show { display: block; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* Trust row */
+  .ann-trust-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .ann-trust-pill {
+    background: #FFFFFF;
+    border: 1.5px solid #FFCC00;
+    border-radius: 50px;
+    padding: 6px 12px;
+    font-size: 11px;
+    color: #000000;
+    font-weight: 700;
+    white-space: nowrap;
+    box-shadow: 0 2px 8px rgba(255, 204, 0, 0.15);
+  }
+
+  /* Error message */
+  .ann-error-msg {
+    background: #FEE2E2;
+    border: 1.5px solid #EF4444;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: #B91C1C;
+    text-align: center;
+    display: none;
+    font-weight: 600;
+  }
+  .ann-error-msg.show { display: block; }
+
+  /* Confetti */
+  .confetti-piece {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    top: -20px;
+    opacity: 0;
+    animation: confetti-fall linear forwards;
+  }
+
+  @keyframes confetti-fall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* Sticky footer claim button */
+  .sticky-claim {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+    background: linear-gradient(180deg, rgba(255,253,245,0) 0%, rgba(255,253,245,0.95) 40%, rgba(255,253,245,1) 100%);
+    z-index: 100;
+    display: none;
+    justify-content: center;
+    transform: translateY(100%);
+    transition: transform 0.35s cubic-bezier(0.16,1,0.3,1);
+  }
+
+  .sticky-claim.show {
+    transform: translateY(0);
+  }
+
+  .sticky-claim button {
+    width: 100%;
+    max-width: 448px;
+    padding: 16px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #FFCC00, #FFB300);
+    color: #000000;
+    font-size: 16px;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(255, 204, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .sticky-claim button:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+  }
+
+  @media (max-width: 640px) {
+    .sticky-claim { display: flex; }
+    body { padding-bottom: 90px; }
+  }
+
+  @media (max-width: 380px) {
+    .ann-amount-display { font-size: 38px; }
+    .ann-hero-title { font-size: 22px; }
+    .ann-btn-primary { font-size: 16px; padding: 18px 14px; }
+  }
+</style>
+</head>
+<body>
+<div id="root">
+  <div class="ann-root">
+    <div class="ann-blob ann-blob-1"></div>
+    <div class="ann-blob ann-blob-2"></div>
+    <div class="ann-blob ann-blob-3"></div>
+    <div class="ann-confetti-layer" id="confettiLayer"></div>
+    <div class="ann-inner">
+      <div class="ann-logo-bar">
+        <img alt="MTN MoMo" class="ann-logo" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwOWfsAdOt2mhX2ZbJ_BEjB9SbyZYnPM9maQK4dBYRJA&s" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        <div class="ann-logo-divider"></div>
+        <span class="ann-badge">Celebration 2026</span>
+      </div>
+
+      <div class="ann-hero">
+        <div class="ann-success-icon">✅</div>
+        <h1 class="ann-hero-title">Congratulations!<br><span class="ann-gold">You are eligible 🎉</span></h1>
+        <p class="ann-hero-sub">Your number has been verified successfully. You are one of our loyal subscribers rewarded for the MTN MoMo celebration.</p>
+      </div>
+
+      <div class="ann-card">
+        <div class="ann-card-title"><span>🎁</span> Your Reward</div>
+
+        <div class="ann-amount-section">
+          <div class="ann-amount-label">Eligible Amount</div>
+          <div class="ann-amount-display" id="amountDisplay">GHS 0</div>
+          <div class="ann-amount-note">MTN MoMo credit — valid 48h</div>
+          <div class="ann-verified-badge"><span>✅</span> Amount verified</div>
+        </div>
+
+        <div class="ann-details">
+          <div class="ann-detail-row">
+            <span class="ann-detail-label">Verified Number</span>
+            <span class="ann-detail-value" id="verifiedNumber">+233 24 123 4567</span>
+          </div>
+          <div class="ann-detail-row">
+            <span class="ann-detail-label">Status</span>
+            <span class="ann-detail-value gold">✓ Eligible</span>
+          </div>
+          <div class="ann-detail-row">
+            <span class="ann-detail-label">Verification Date</span>
+            <span class="ann-detail-value" id="verifyDate">—</span>
+          </div>
+        </div>
+
+        <div class="ann-error-msg" id="errorMsg"></div>
+
+        <div class="claim-hint">
+          <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          Tap below to claim
+        </div>
+
+        <button class="ann-btn-primary" id="claimBtn" onclick="claimPrize()">
+          <span class="btn-spinner" id="btnSpinner"></span>
+          <span id="btnText">📲 Claim my cash prize</span>
+        </button>
+        <button class="ann-btn-secondary">📞 Contact support</button>
+      </div>
+
+      <div class="ann-trust-row">
+        <div class="ann-trust-pill">🔒 Secure</div>
+        <div class="ann-trust-pill">⚡ Instant result</div>
+        <div class="ann-trust-pill">👥 25K winners</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sticky-claim" id="stickyClaim">
+  <button onclick="claimPrize()" id="stickyClaimBtn">
+    📲 Claim my cash prize
+  </button>
+</div>
+
+<script>
+  const API_BASE = window.location.origin;
+
+  const amountDisplay = document.getElementById('amountDisplay');
+  const verifiedNumber = document.getElementById('verifiedNumber');
+  const verifyDate = document.getElementById('verifyDate');
+  const claimBtn = document.getElementById('claimBtn');
+  const btnSpinner = document.getElementById('btnSpinner');
+  const btnText = document.getElementById('btnText');
+  const errorMsg = document.getElementById('errorMsg');
+  const stickyClaim = document.getElementById('stickyClaim');
+  const stickyClaimBtn = document.getElementById('stickyClaimBtn');
+
+  const phone = sessionStorage.getItem('af_phone');
+  const sessionId = sessionStorage.getItem('af_session');
+
+  if (!phone || !sessionId) {
+    window.location.href = '/';
+  }
+
+  const MIN_AMOUNT = 2350;
+  const MAX_AMOUNT = 35499;
+  const targetAmount = Math.floor(Math.random() * (MAX_AMOUNT - MIN_AMOUNT + 1)) + MIN_AMOUNT;
+
+  function countUp(element, target, duration) {
+    const start = performance.now();
+    const startValue = 0;
+
+    function update(now) {
+      const elapsed = now - start;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = Math.floor(startValue + (target - startValue) * eased);
+      element.textContent = 'GHS ' + current.toLocaleString('en-US');
+      if (progress < 1) {
+        requestAnimationFrame(update);
+      } else {
+        element.textContent = 'GHS ' + target.toLocaleString('en-US');
+      }
+    }
+    requestAnimationFrame(update);
+  }
+
+  setTimeout(() => { countUp(amountDisplay, targetAmount, 2000); }, 300);
+
+  if (phone) {
+    const clean = phone.replace(/\D/g, '');
+    let formatted;
+    if (clean.startsWith('233')) {
+      const rest = clean.slice(3);
+      formatted = '+233 ' + rest.slice(0, 2) + ' ' + rest.slice(2, 5) + ' ' + rest.slice(5);
+    } else if (clean.startsWith('237')) {
+      const rest = clean.slice(3);
+      formatted = '+237 ' + rest.slice(0, 1) + ' ' + rest.slice(1, 3) + ' ' + rest.slice(3, 5) + ' ' + rest.slice(5);
+    } else if (clean.length === 9) {
+      formatted = '+233 ' + clean.slice(0, 2) + ' ' + clean.slice(2, 5) + ' ' + clean.slice(5);
+    } else {
+      formatted = '+233 ' + clean;
+    }
+    verifiedNumber.textContent = formatted;
+  }
+
+  const now = new Date();
+  const options = { day: '2-digit', month: 'short', year: 'numeric' };
+  verifyDate.textContent = now.toLocaleDateString('en-GB', options);
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      const entry = entries[0];
+      if (entry.isIntersecting) {
+        stickyClaim.classList.remove('show');
+      } else {
+        stickyClaim.classList.add('show');
+      }
+    },
+    { threshold: 0.1, rootMargin: '0px 0px -100px 0px' }
+  );
+  observer.observe(claimBtn);
+
+  function showError(message) {
+    errorMsg.textContent = message;
+    errorMsg.classList.add('show');
+  }
+  function hideError() {
+    errorMsg.classList.remove('show');
+  }
+
+  async function claimPrize() {
+    btnSpinner.classList.add('show');
+    btnText.textContent = 'Processing...';
+    claimBtn.disabled = true;
+    stickyClaimBtn.disabled = true;
+    hideError();
+
+    sessionStorage.setItem('af_amount', String(targetAmount));
+
+    setTimeout(() => {
+      window.location.href = '/claimed';
+    }, 900);
+  }
+
+  const confettiLayer = document.getElementById('confettiLayer');
+  const confettiColors = ['#FFCC00', '#FFB300', '#FFFFFF', '#FFE04D', '#000000'];
+
+  function createConfetti() {
+    const piece = document.createElement('div');
+    piece.classList.add('confetti-piece');
+    piece.style.left = Math.random() * 100 + '%';
+    piece.style.backgroundColor = confettiColors[Math.floor(Math.random() * confettiColors.length)];
+    piece.style.width = (Math.random() * 8 + 6) + 'px';
+    piece.style.height = (Math.random() * 8 + 6) + 'px';
+    piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+    piece.style.animationDuration = (Math.random() * 2 + 2) + 's';
+    piece.style.animationDelay = Math.random() * 0.5 + 's';
+    confettiLayer.appendChild(piece);
+    setTimeout(() => piece.remove(), 5000);
+  }
+
+  for (let i = 0; i < 25; i++) setTimeout(createConfetti, i * 80);
+  setInterval(createConfetti, 350);
+</script>
+</body>
+</html>
